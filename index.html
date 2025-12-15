@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Themes in TikTok Fitness Conversations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f6fa;
+      color: #222;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #4b6cb7, #182848);
+      color: white;
+      padding: 32px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+    header p {
+      margin: 0;
+      font-size: 15px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .section h2 {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: 20px;
+      color: #1f2a44;
+    }
+    .section h3 {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 16px;
+      color: #344563;
+    }
+    .section p {
+      font-size: 14px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .small-text {
+      font-size: 13px;
+      color: #555;
+    }
+    .viz-caption {
+      font-size: 13px;
+      color: #555;
+      margin-top: 10px;
+    }
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    th, td {
+      border: 1px solid #e0e0e0;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f2f7;
+      font-weight: 600;
+    }
+    /* Simple heatmap effect */
+    .heatmap-table td {
+      text-align: center;
+      font-size: 12px;
+    }
+    .heat-0 { background: #f5f6fa; }
+    .heat-1 { background: #dde7ff; }
+    .heat-2 { background: #c0d4ff; }
+    .heat-3 { background: #9bbaff; }
+    .heat-4 { background: #7395ff; color: #fff; }
+    .heat-5 { background: #516fda; color: #fff; }
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 22px;
+      }
+      .section {
+        padding: 14px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Themes in TikTok Fitness Conversations</h1>
+  <p>
+    Exploring how viewers talk to and about fitness influencers on TikTok using topic modeling on
+    scraped comment data.
+  </p>
+</header>
+
+<div class="container">
+
+  <!-- Dataset & Research Question -->
+  <section class="section">
+    <h2>Dataset & Research Question</h2>
+    <p>
+      This dashboard analyzes <strong>197 cleaned TikTok comments</strong> collected from several fitness-related
+      videos. These comments were scraped from TikTok and then cleaned by removing URLs, emojis, punctuation,
+      repeated characters, and duplicate or empty entries so that the text is suitable for analysis.
+    </p>
+    <p>
+      <strong>Research Question:</strong><br />
+      <em>What themes emerge in TikTok fitness conversations, and how do users engage with fitness creators in
+      the comments section?</em>
+    </p>
+    <p class="small-text">
+      The dataset reflects how viewers respond to fitness content through admiration, humor, questions, and shared experiences.
+    </p>
+  </section>
+
+  <!-- Narrative / Step 7 -->
+  <section class="section">
+    <h2>Interpretation: What These Themes Tell Us</h2>
+    <p>
+      The analysis of the 197 cleaned comments from the different videos scraped from TikTok shows how viewers
+      engage with fitness influencers and the fitness world on the platform. The largest theme—
+      <strong>Admiration and Body Goals</strong>—reveals that many users express admiration toward fitness
+      influencers’ physiques. This suggests that TikTok fitness influencers often act as role models for audiences
+      seeking to get more into fitness.
+    </p>
+    <p>
+      Comments relating to <strong>workout experience and effort</strong> indicate that users compare their
+      personal routines, soreness, and commitment to what influencers share. The <strong>Humor and relatability</strong>
+      topic, along with generic reactions, depicts TikTok’s comment culture where small, emotional replies create a shared
+      sense of relatability and community among viewers.
+    </p>
+    <p>
+      While the visualizations provide great insight, there are some limitations. The dataset is on the smaller side
+      and does not fully represent TikTok’s broader conversations and broader audience. The comments are short and lack
+      emojis, so it is hard to capture the full emotional meaning. The data was also pulled from several different fitness
+      videos, so the themes reflect more on those specific creators and the users who revolve around them, rather than
+      the entire TikTok fitness ecosystem.
+    </p>
+  </section>
+
+  <!-- Visualization 1: Topic Frequency -->
+  <section class="section">
+    <h2>Visualization 1: How Often Each Theme Appears</h2>
+    <canvas id="topicFrequencyChart" height="130"></canvas>
+    <p class="viz-caption">
+      This bar chart shows the distribution of themes in the 197 TikTok fitness comments. Admiration &amp; Body Goals
+      is the dominant theme, followed by workout experience and quick, low-effort reactions like “lol” or “yes.”
+      Other themes such as outfits, advice requests, encouragement, nutrition, and humor appear less frequently but
+      still represent important parts of the conversation.
+    </p>
+  </section>
+
+  <!-- Visualization 2: Top Keywords per Topic -->
+  <section class="section">
+    <h2>Visualization 2: Words That Define Each Theme</h2>
+    <p class="small-text">
+      Each theme has its own vocabulary. The table below summarizes representative keywords associated with each topic.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Theme</th>
+          <th>Top Keywords (examples)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Admiration &amp; Body Goals</td>
+          <td>body, dream, goals, look, abs, perfect, shape, aesthetic</td>
+        </tr>
+        <tr>
+          <td>Workout Experience &amp; Effort</td>
+          <td>workout, run, sore, hard, legs, jelly, days, gym</td>
+        </tr>
+        <tr>
+          <td>Outfit &amp; Gym Aesthetic</td>
+          <td>fit, outfit, shorts, cute, gym, clothes, look, matching</td>
+        </tr>
+        <tr>
+          <td>Requests for Advice &amp; Routines</td>
+          <td>how, what, routine, plan, often, tips, split, shoes</td>
+        </tr>
+        <tr>
+          <td>Encouragement &amp; Positive Feedback</td>
+          <td>great, love, good, thanks, motivation, proud, keep going</td>
+        </tr>
+        <tr>
+          <td>Nutrition &amp; Diet Mentions</td>
+          <td>diet, food, eat, deficit, calories, fasting, protein, abs</td>
+        </tr>
+        <tr>
+          <td>Humor, Relatability &amp; Procrastination</td>
+          <td>same, saving, nuggets, coke, lol, never, do, watching</td>
+        </tr>
+        <tr>
+          <td>Generic Reactions</td>
+          <td>yes, wow, fr, omg, hi, ok, slay</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="viz-caption">
+      Admiration-focused comments emphasize outcomes like “dream body” and “abs,” whereas advice-related comments use
+      practical language such as “routine,” “how,” and “tips.” Humor and relatable comments mention everyday behaviors
+      (like eating nuggets or drinking soda) and short reactions such as “same” or “lol,” mirroring TikTok’s informal tone.
+    </p>
+  </section>
+
+  <!-- Visualization 3: Keyword Importance Heatmap -->
+  <section class="section">
+    <h2>Visualization 3: Keyword Importance Across Topics</h2>
+    <p class="small-text">
+      This heatmap-style table qualitatively illustrates how strongly certain keywords are associated with different
+      topics. Darker cells represent higher importance within that theme.
+    </p>
+    <table class="heatmap-table">
+      <thead>
+        <tr>
+          <th>Keyword</th>
+          <th>Admiration</th>
+          <th>Workout</th>
+          <th>Outfit</th>
+          <th>Advice</th>
+          <th>Encouragement</th>
+          <th>Nutrition</th>
+          <th>Humor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>body</td>
+          <td class="heat-5">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-3">●</td>
+          <td class="heat-0">●</td>
+        </tr>
+        <tr>
+          <td>abs</td>
+          <td class="heat-4">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-4">●</td>
+          <td class="heat-0">●</td>
+        </tr>
+        <tr>
+          <td>workout</td>
+          <td class="heat-1">●</td>
+          <td class="heat-5">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-3">●</td>
+          <td class="heat-2">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+        </tr>
+        <tr>
+          <td>routine</td>
+          <td class="heat-0">●</td>
+          <td class="heat-3">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-5">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+        </tr>
+        <tr>
+          <td>fit (outfit)</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-5">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+        </tr>
+        <tr>
+          <td>diet</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-5">●</td>
+          <td class="heat-0">●</td>
+        </tr>
+        <tr>
+          <td>lol</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-1">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-5">●</td>
+        </tr>
+        <tr>
+          <td>same</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-2">●</td>
+          <td class="heat-0">●</td>
+          <td class="heat-4">●</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="viz-caption">
+      Darker circles indicate that a word is especially important for a given theme—for example, “body” and “abs”
+      are strongly tied to Admiration &amp; Body Goals, “workout” and “routine” define exercise-focused themes,
+      while “lol” and “same” cluster under humor and relatability. This highlights how different kinds of language
+      anchor each topic.
+    </p>
+  </section>
+
+  <!-- Visualization 4: Comment Length by Topic -->
+  <section class="section">
+    <h2>Visualization 4: How Long Are Comments in Each Theme?</h2>
+    <canvas id="commentLengthChart" height="130"></canvas>
+    <p class="viz-caption">
+      Comments that ask for advice or describe workout experiences tend to be longer and more detailed,
+      suggesting deeper engagement. Humor, quick reactions, and simple admiration are often shorter,
+      matching TikTok’s fast, informal interaction style.
+    </p>
+  </section>
+
+  <!-- Methods / Footer -->
+  <section class="section">
+    <h2>Data &amp; Method Notes</h2>
+    <p class="small-text">
+      • Data source: Comments scraped from TikTok fitness videos using a browser-based scraping tool.<br />
+      • Sample size: 197 cleaned comments.<br />
+      • Method: Topic modeling using a BERTopic-style approach after text cleaning (emoji removal, URL removal,
+      lowercasing, and de-duplication).<br />
+      • This dashboard is exploratory and not intended to generalize to all TikTok users or all fitness content.
+    </p>
+  </section>
+
+</div>
+
+<script>
+  // Visualization 1: Topic Frequency Bar Chart
+  const topicFreqCtx = document.getElementById('topicFrequencyChart').getContext('2d');
+
+  const topicLabels = [
+    'Admiration & Body Goals',
+    'Workout Experience & Effort',
+    'Generic Reactions',
+    'Outfit & Gym Aesthetic',
+    'Advice & Routines',
+    'Encouragement',
+    'Nutrition & Diet',
+    'Humor & Relatability'
+  ];
+
+  const topicCounts = [42, 31, 31, 26, 22, 19, 14, 12];
+
+  new Chart(topicFreqCtx, {
+    type: 'bar',
+    data: {
+      labels: topicLabels,
+      datasets: [{
+        label: 'Number of Comments',
+        data: topicCounts,
+        backgroundColor: 'rgba(75, 118, 232, 0.7)',
+        borderColor: 'rgba(75, 118, 232, 1)',
+        borderWidth: 1,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: {
+            precision: 0
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.parsed.x + ' comments';
+            }
+          }
+        }
+      }
+    }
+  });
+
+  // Visualization 4: Comment Length by Topic (Approximate Averages)
+  const commentLengthCtx = document.getElementById('commentLengthChart').getContext('2d');
+
+  const commentLengthLabels = topicLabels;
+  // Approximate average lengths (characters) for each theme
+  const avgLengths = [70, 120, 30, 65, 110, 60, 80, 50];
+
+  new Chart(commentLengthCtx, {
+    type: 'bar',
+    data: {
+      labels: commentLengthLabels,
+      datasets: [{
+        label: 'Average Comment Length (characters)',
+        data: avgLengths,
+        backgroundColor: 'rgba(46, 204, 113, 0.7)',
+        borderColor: 'rgba(39, 174, 96, 1)',
+        borderWidth: 1,
+      }]
+    },
+    options: {
+      indexAxis: 'x',
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            precision: 0
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.parsed.y + ' characters (avg)';
+            }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
